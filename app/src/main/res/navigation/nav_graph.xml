@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <action
+        android:id="@+id/action_global_to_login"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_global_to_report_detail"
+        app:destination="@id/reportDetailFragment" />
+
+    <action
+        android:id="@+id/action_global_to_create_report"
+        app:destination="@id/createReportFragment" />
+
+    <action
+        android:id="@+id/action_global_to_notifications"
+        app:destination="@id/notificationFragment" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.lapor.lokal.ui.fragment.LoginFragment"
+        android:label="Masuk">
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.lapor.lokal.ui.fragment.HomeFragment"
+        android:label="Lapor Lokal" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.lapor.lokal.ui.fragment.MapFragment"
+        android:label="Peta Pengaduan" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.lapor.lokal.ui.fragment.HistoryFragment"
+        android:label="Riwayat Saya" />
+
+    <fragment
+        android:id="@+id/adminFragment"
+        android:name="com.lapor.lokal.ui.fragment.AdminFragment"
+        android:label="Panel Admin" />
+
+    <fragment
+        android:id="@+id/createReportFragment"
+        android:name="com.lapor.lokal.ui.fragment.CreateReportFragment"
+        android:label="Buat Pengaduan">
+        <argument
+            android:name="initialLat"
+            android:defaultValue="0.0"
+            app:argType="float" />
+        <argument
+            android:name="initialLng"
+            android:defaultValue="0.0"
+            app:argType="float" />
+        <argument
+            android:name="hasInitialLocation"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/reportDetailFragment"
+        android:name="com.lapor.lokal.ui.fragment.ReportDetailFragment"
+        android:label="Detail Pengaduan">
+        <argument
+            android:name="reportId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.lapor.lokal.ui.fragment.NotificationFragment"
+        android:label="Notifikasi" />
+
+</navigation>
