@@ -1,0 +1,53 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare APK asset
+        env:
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if [ -f "dist/LaporLokal-debug.apk" ]; then
+            cp dist/LaporLokal-debug.apk "LaporLokal-${TAG_NAME}.apk"
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "LaporLokal-${TAG_NAME}.apk"
+          fi
+          ls -lh "LaporLokal-${TAG_NAME}.apk"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          ASSET="LaporLokal-${TAG_NAME}.apk"
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "${ASSET}" --clobber
+          else
+            gh release create "${TAG_NAME}" "${ASSET}" \
+              --title "Lapor Lokal ${TAG_NAME}" \
+              --notes "Rilis APK Android **Lapor Lokal** (${TAG_NAME}).
+
+          ### Cara Pasang
+          1. Unduh file \`${ASSET}\` di bagian **Assets** di bawah.
+          2. Buka file APK di HP Android (minimal Android 7.0 / API 24) dan izinkan instalasi aplikasi.
+          3. Aplikasi terhubung langsung ke backend \`https://lapoloka.arsan.my.id\`."
+          fi
